@@ -1,0 +1,483 @@
+:root {
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --accent: #f97316;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --card-border: #e5e7eb;
+}
+
+body {
+  background: radial-gradient(circle at top left, #e0ebff 0, #e9ecef 40%, #dde4f2 100%);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  margin: 0;
+  color: var(--text-main);
+}
+
+/* Contenedor principal */
+.cv-container {
+  max-width: 900px;
+  margin: 32px auto;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fbff 100%);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  padding: 34px 30px 36px 30px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.45s ease-out;
+}
+
+/* Franja de color suave arriba del CV */
+.cv-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 90px;
+  background: radial-gradient(circle at top, rgba(37, 99, 235, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+/* Encabezado */
+.cv-header {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.cv-title {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.cv-name {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text-main);
+  position: relative;
+}
+
+/* Línea de color bajo el nombre */
+.cv-name::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--primary), var(--accent));
+  margin-top: 6px;
+}
+
+.cv-role {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+/* Foto */
+.cv-photo {
+  width: 120px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.32);
+  background-color: #ffffff;
+}
+
+/* Contacto */
+.cv-contact {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.cv-contact li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #eef2ff;
+}
+
+.cv-contact-icon {
+  font-size: 1rem;
+}
+
+.cv-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cv-link:hover {
+  text-decoration: underline;
+}
+
+/* Botones de acción */
+.cv-actions {
+  align-items: center;
+}
+
+.cv-action-btn {
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  background: linear-gradient(to right, var(--primary), #4f46e5);
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.cv-action-btn-outline {
+  background: #ffffff;
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  box-shadow: 0 6px 12px rgba(148, 163, 184, 0.4);
+}
+
+.cv-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.55);
+  opacity: 0.95;
+}
+
+/* Encabezados de sección */
+.section-header {
+  background: linear-gradient(to right, var(--primary), #4f46e5);
+  color: #ffffff;
+  padding: 7px 18px;
+  font-weight: 600;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  position: relative;
+}
+
+.section-header::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.section-icon {
+  font-size: 0.95rem;
+}
+
+/* Tarjetas de cada sección */
+.cv-section-card,
+.card {
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.45s ease-out;
+}
+
+.cv-section-card::before,
+.card.cv-section-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  opacity: 0.65;
+}
+
+/* Interior de las cards */
+.cv-section-card .card-body,
+.card .card-body {
+  padding: 18px 22px 18px 26px;
+}
+
+/* Hover */
+.cv-section-card,
+.card.shadow-sm {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cv-section-card:hover,
+.card.shadow-sm:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  border-color: rgba(129, 140, 248, 0.9);
+}
+
+/* Etiquetas de datos personales */
+.label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+/* Subtítulos */
+.section-subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+/* Años / Fechas */
+.cv-year {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Listas */
+.cv-list {
+  padding-left: 1.15rem;
+}
+
+.cv-list li {
+  margin-bottom: 5px;
+  font-size: 0.93rem;
+}
+
+.cv-list li::marker {
+  color: var(--accent);
+}
+
+/* Experiencia laboral */
+.cv-job-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.cv-job-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cv-job-info {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Texto general */
+p {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* COMPETENCIAS CLAVE */
+.skills-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-soft), #eef2ff);
+  color: #1e3a8a;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.skill-tag-soft {
+  background: linear-gradient(135deg, #fff7ed, #fffbeb);
+  color: #9a3412;
+  border-color: rgba(248, 181, 129, 0.7);
+}
+
+.skill-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(148, 163, 184, 0.45);
+}
+
+/* Footer */
+.cv-footer {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+}
+
+/* Modo oscuro */
+body.cv-dark {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+body.cv-dark .cv-container {
+  background: radial-gradient(circle at top left, #020617 0, #020617 40%, #030712 100%);
+  border-color: #111827;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+}
+
+body.cv-dark .cv-header {
+  border-bottom-color: #1f2937;
+}
+
+body.cv-dark .cv-title {
+  color: #9ca3af;
+}
+
+body.cv-dark .cv-name {
+  color: #f9fafb;
+}
+
+body.cv-dark .cv-role {
+  color: #60a5fa;
+}
+
+body.cv-dark .cv-contact li {
+  background-color: #0f172a;
+  color: #e5e7eb;
+}
+
+body.cv-dark .cv-link {
+  color: #bfdbfe;
+}
+
+body.cv-dark .cv-section-card,
+body.cv-dark .card {
+  background-color: #020617;
+  border-color: #1f2937;
+}
+
+body.cv-dark .cv-section-card::before,
+body.cv-dark .card.cv-section-card::before {
+  opacity: 0.9;
+}
+
+body.cv-dark .label,
+body.cv-dark .section-subtitle,
+body.cv-dark p,
+body.cv-dark .cv-list li {
+  color: #e5e7eb;
+}
+
+body.cv-dark .cv-year,
+body.cv-dark .cv-job-info,
+body.cv-dark .cv-footer {
+  color: #9ca3af;
+}
+
+body.cv-dark .skill-tag {
+  background: linear-gradient(135deg, #1d4ed8, #1e293b);
+  color: #e5e7eb;
+  border-color: #1d4ed8;
+}
+
+body.cv-dark .skill-tag-soft {
+  background: linear-gradient(135deg, #ea580c, #1e293b);
+  color: #ffedd5;
+  border-color: #f97316;
+}
+
+/* Animación */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .cv-container {
+    padding: 22px 16px;
+    margin: 18px auto;
+    border-radius: 18px;
+  }
+
+  .cv-name {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .cv-header {
+    text-align: center;
+  }
+
+  .cv-contact {
+    justify-content: center;
+  }
+
+  .cv-contact li {
+    justify-content: center;
+  }
+
+  .cv-actions {
+    justify-content: center;
+  }
+
+  .cv-section-card .card-body,
+  .card .card-body {
+    padding: 16px 16px 16px 20px;
+  }
+}
+
+/* Estilos para impresión */
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .cv-container {
+    margin: 0;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-container::before {
+    display: none;
+  }
+}
+
+
+
